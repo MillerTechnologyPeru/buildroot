@@ -33,8 +33,11 @@ stop() {
 		echo "FAIL"
 		return "$status"
 	fi
-	while start-stop-daemon --stop --test --quiet --pidfile "$PIDFILE" \
-		--exec "/usr/bin/$DAEMON"; do
+	# The daemon removes its pidfile as it exits. Wait on that pidfile and the
+	# dbus user only: without the pidfile, OpenRC's start-stop-daemon matches
+	# any /usr/bin/dbus-daemon, a session bus too, and this never returned.
+	while [ -f "$PIDFILE" ] && start-stop-daemon --stop --test --quiet \
+		--pidfile "$PIDFILE" --user dbus --exec "/usr/bin/$DAEMON"; do
 		sleep 0.1
 	done
 	rm -f "$PIDFILE"
