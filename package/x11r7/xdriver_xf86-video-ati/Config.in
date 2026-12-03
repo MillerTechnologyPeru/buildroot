@@ -1,6 +1,7 @@
 config BR2_PACKAGE_XDRIVER_XF86_VIDEO_ATI
 	bool "xf86-video-ati"
-	depends on BR2_i386 || BR2_x86_64 # DRI radeon r100 driver
+	# The x86 PCs, and the PowerPC Macs, whose Radeons it drove
+	depends on BR2_i386 || BR2_x86_64 || BR2_powerpc
 	depends on BR2_PACKAGE_HAS_LIBGBM
 	select BR2_PACKAGE_LIBDRM
 	select BR2_PACKAGE_LIBDRM_RADEON
@@ -10,5 +11,5 @@ config BR2_PACKAGE_XDRIVER_XF86_VIDEO_ATI
 	  ATI video driver
 
 comment "xf86-video-ati needs GBM"
-	depends on BR2_i386 || BR2_x86_64
+	depends on BR2_i386 || BR2_x86_64 || BR2_powerpc
 	depends on !BR2_PACKAGE_HAS_LIBGBM
