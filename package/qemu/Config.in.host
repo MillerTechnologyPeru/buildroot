@@ -88,6 +88,9 @@ config BR2_PACKAGE_HOST_QEMU_LINUX_USER_MODE
 config BR2_PACKAGE_HOST_QEMU_USER_MODE_ARGS
 	string
 	default "-cpu Nehalem,check=false" if BR2_x86_corei7
+	# qemu-user emulates a 750, with no AltiVec, unless told otherwise
+	default "-cpu 7400" if BR2_powerpc_7400
+	default "-cpu 7450" if BR2_powerpc_7450
 
 config BR2_PACKAGE_HOST_QEMU_VDE2
 	bool "VDE2 support"
