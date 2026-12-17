@@ -4,13 +4,13 @@
 #
 ################################################################################
 
-CIVETWEB_VERSION = 1.16
-CIVETWEB_SITE = $(call github,civetweb,civetweb,v$(CIVETWEB_VERSION))
+CIVETWEB_VERSION = 3309a6cac05335aa4371a0c3750b42fbe05d3cb4
+CIVETWEB_SITE = $(call github,civetweb,civetweb,$(CIVETWEB_VERSION))
 CIVETWEB_LICENSE = MIT
 CIVETWEB_LICENSE_FILES = LICENSE.md
 CIVETWEB_CPE_ID_VALID = YES
 
-# 0002-Fix-heap-overflow-in-directory-URI-slash-redirection.patch
+# https://github.com/civetweb/civetweb/commit/76e222bcb77ba8452e5da4e82ae6cecd499c25e0
 CIVETWEB_IGNORE_CVES += CVE-2025-55763
 
 CIVETWEB_CONF_OPTS = TARGET_OS=LINUX WITH_IPV6=1 \
@@ -39,10 +39,10 @@ CIVETWEB_LIBS += `$(PKG_CONFIG_HOST_BINARY) --libs lua`
 CIVETWEB_DEPENDENCIES += host-pkgconf lua
 ifeq ($(BR2_PACKAGE_LUA_5_1),y)
 CIVETWEB_CONF_OPTS += WITH_LUA_VERSION=501
-else ifeq ($(BR2_PACKAGE_LUA_5_3),y)
-CIVETWEB_CONF_OPTS += WITH_LUA_VERSION=503
 else ifeq ($(BR2_PACKAGE_LUA_5_4),y)
 CIVETWEB_CONF_OPTS += WITH_LUA_VERSION=504
+else ifeq ($(BR2_PACKAGE_LUA_5_5),y)
+CIVETWEB_CONF_OPTS += WITH_LUA_VERSION=505
 endif
 endif
 

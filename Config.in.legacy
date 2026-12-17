@@ -146,6 +146,18 @@ endif
 
 comment "Legacy options removed in 2027.02"
 
+config BR2_PACKAGE_MPD_LIBMMS
+	bool "MPD libmms plugin was removed"
+	select BR2_LEGACY
+	help
+	  The MMS plugin was removed in MPD version 0.25.
+
+config BR2_PACKAGE_NE10
+	bool "ne10 has been removed"
+	select BR2_LEGACY
+	help
+	  ne10 is unmaintained and has been removed
+
 config BR2_KERNEL_HEADERS_5_15
 	bool "kernel headers version 5.15.x are no longer supported"
 	select BR2_LEGACY
@@ -207,7 +219,18 @@ config BR2_PACKAGE_PYTHON_DBUS_NEXT
 	  longer maintained upstream. python-dbus-fast, which provides a
 	  drop-in replacement, has been selected instead.
 
-###############################################################################
+config BR2_PACKAGE_LUA_5_3
+	bool "Lua 5.3.x version removed"
+	select BR2_LEGACY
+	help
+	  The Lua 5.3.x version was removed.
+# Note: BR2_PACKAGE_LUA_5_3 is still referenced from package/lua/Config.in
+
+config BR2_PACKAGE_DBUS_GLIB
+	bool "dbus-glib has been removed"
+	select BR2_LEGACY
+	help
+	  dbus-glib is deprecated since 2013 and has been removed.
 
 comment "Legacy options removed in 2026.11"
 
